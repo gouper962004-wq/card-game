@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="lo">
 <head>
 <meta charset="utf-8">
-<title>ไพ่วงเหล้า</title>
-<meta name="claude:search" content="เกมไพ่วงเหล้าสไตล์สตรีท ไพ่ 52 ใบคว่ำล้อมเป็นวงบนพื้นถนน แตะไพ่หรือกดปุ่มเพื่อเปิดทีละใบแบบสุ่มไม่ซ้ำจนครบ สีดำ ขาว แดง มีขอบฟุตบาทขาวแดง เปิดได้เอซสั่งใครก็ได้ให้ดื่ม เปิดได้ 3 6 9 ดื่มเอง มีเสียงพิเศษทั้งสี่ตัว Street style drinking circle card game, ring of cards, random card drawer with sound effects. Ace picks who drinks; 3, 6 and 9 drink yourself.">
+<title>ໄພ່ວົງເຫຼົ້າ</title>
+<meta name="claude:search" content="ເກມໄພ່ວົງເຫຼົ້າພາສາລາວ ສະໄຕລ໌ສະຕຣີດ ໄພ່ 52 ໃບຂວ້ຳລ້ອມເປັນວົງ ແຕະເພື່ອເປີດເທື່ອລະໃບແບບສຸ່ມບໍ່ຊ້ຳກັນ ເປີດໄດ້ A ສັ່ງໃຜກໍໄດ້ໃຫ້ດື່ມ ເປີດໄດ້ 3 6 9 ດື່ມເອງ ມີສຽງ. Lao drinking circle card game, street style in black, white and red. Ring of 52 cards, random card drawer with sound effects. Ace picks who drinks; 3, 6 and 9 drink yourself.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#222224">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ไพ่วงเหล้า">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Kanit:ital,wght@0,400;0,600;0,800;1,800&display=swap">
+<meta name="apple-mobile-web-app-title" content="ໄພ່ວົງເຫຼົ້າ">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Kanit:ital,wght@0,400;0,600;0,800;1,800&family=Noto+Sans+Lao:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:dark;--road:#222224;--pave:#d2cfc8;--white:#f7f5f0;--ink:#19191b;--red:#d6202b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--pave);color:var(--white);font:400 16px/1.5 Kanit,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--pave);color:var(--white);font:400 16px/1.5 Kanit,"Noto Sans Lao","Lao Sangam MN","Lao UI",sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 h1,h2,p{margin:0}svg{display:block}
@@ -71,15 +71,15 @@ h1{font-size:clamp(23px,6.4vw,34px);font-weight:800;font-style:italic;line-heigh
 .kerb{height:24px;background:repeating-linear-gradient(90deg,var(--red) 0 72px,var(--white) 72px 144px);border-bottom:5px solid rgba(25,25,27,.28)}
 </style>
 <div class="road"><div class="wrap">
-<header class="top"><h1>ไพ่วงเหล้า</h1>
-<button id="snd" type="button" aria-label="เสียง" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
-<button id="reset" type="button">เริ่มใหม่</button></header></div>
+<header class="top"><h1>ໄພ່ວົງເຫຼົ້າ</h1>
+<button id="snd" type="button" aria-label="ສຽງ" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
+<button id="reset" type="button">ເລີ່ມໃໝ່</button></header></div>
 <div class="table" id="table">
 <svg class="chalk" viewBox="0 0 400 400" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="5" d="M206 9C318 10 392 96 391 200S306 391 200 391 9 304 9 200 92 6 214 12"/></g></svg>
 <div class="tray" id="tray"></div><div id="open"></div></div>
 <div class="wrap">
 <div class="say" id="say" aria-live="polite"><p id="act" hidden></p><p id="name"></p><p id="left"></p></div>
-<div class="go"><button id="draw" type="button">เปิดไพ่</button><button id="toast" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l-1.2 17H6.2z"/><path fill="currentColor" d="M5.4 10h10.2l-.8 11H6.2z"/></svg>ชน!</button></div>
+<div class="go"><button id="draw" type="button">ເປີດໄພ່</button><button id="toast" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l-1.2 17H6.2z"/><path fill="currentColor" d="M5.4 10h10.2l-.8 11H6.2z"/></svg>ຕຳຈອກ!</button></div>
 </div><div class="kerb"></div></div>
 
 <style>
@@ -102,9 +102,9 @@ h2{font-size:20px;font-weight:800}
 .care{margin-top:26px;text-align:center;font-size:15px}
 </style>
 <section class="done"><div class="wrap">
-<div class="bar"><h2 id="count"></h2><div class="tabs"><button type="button" id="tSeq">ล่าสุดก่อน</button><button type="button" id="tSuit">แยกตามดอก</button></div></div>
+<div class="bar"><h2 id="count"></h2><div class="tabs"><button type="button" id="tSeq">ຫຼ້າສຸດກ່ອນ</button><button type="button" id="tSuit">ແຍກຕາມດອກ</button></div></div>
 <div id="list"></div>
-<p class="care">ดื่มแล้วไม่ขับ</p>
+<p class="care">ດື່ມບໍ່ຂັບ</p>
 </div></section>
 
 <style>
@@ -119,16 +119,16 @@ h2{font-size:20px;font-weight:800}
 #gag svg{animation:jab .42s ease-in-out infinite}
 @keyframes jab{50%{transform:translateX(26px)}}
 </style>
-<button id="gag" type="button" aria-label="ปิด"></button>
+<button id="gag" type="button" aria-label="ປິດ"></button>
 
 <script>
 {
 const $=i=>document.getElementById(i);
 const R=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-const RN=['เอซ','2','3','4','5','6','7','8','9','10','แจ็ค','แหม่ม','คิง'];
-const SN=['โพดำ','โพแดง','ข้าวหลามตัด','ดอกจิก'];
+const RN=R;
+const SN=['ໂພດຳ','ໂພແດງ','ເຂົ້າຫຼາມຕັດ','ດອກຈິກ'];
 const suit=c=>Math.floor(c/13), rank=c=>c%13, col=s=>s===1||s===2?'r':'b';
-const nameOf=c=>RN[rank(c)]+(rank(c)>0&&rank(c)<10?' ':'')+SN[suit(c)];
+const nameOf=c=>RN[rank(c)]+' '+SN[suit(c)];
 /* หน้าไพ่เรียบ: ตัวเลขใหญ่กลางใบ ดอกสองมุม */
 function face(c){
  const s=suit(c),u=`<use href="#s${s}" x="18" y="18" width="56" height="56"/>`;
@@ -197,7 +197,7 @@ const HAND='<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#19191b" d
 let gagT=0,gagS=0;
 function hideGag(){clearTimeout(gagT);clearTimeout(gagS);$('gag').className='';$('gag').innerHTML=''}
 function ace(){
- gagS=setTimeout(()=>{$('gag').innerHTML=HAND+'<b>สั่งดื่ม!</b><span>ชี้ใครก็ได้ในวงให้ดื่ม</span>';$('gag').className='go1';buzz([80,50,80,50,250]);gagT=setTimeout(hideGag,3500)},850);
+ gagS=setTimeout(()=>{$('gag').innerHTML=HAND+'<b>ສັ່ງດື່ມ!</b><span>ຊີ້ໃຜກໍໄດ້ໃນວົງໃຫ້ດື່ມ</span>';$('gag').className='go1';buzz([80,50,80,50,250]);gagT=setTimeout(hideGag,3500)},850);
 }
 $('gag').addEventListener('click',hideGag);
 
@@ -223,7 +223,7 @@ function addOpen(c,slot,anim){
 }
 function list(){
  const out=st.o.slice(0,st.n);
- $('count').textContent=st.n?`ออกแล้ว ${st.n} ใบ`:'ยังไม่มีไพ่ที่ออก';
+ $('count').textContent=st.n?`ອອກແລ້ວ ${st.n} ໃບ`:'ຍັງບໍ່ມີໄພ່ອອກ';
  $('tSeq').setAttribute('aria-pressed',st.v==='seq');$('tSuit').setAttribute('aria-pressed',st.v==='suit');
  const ic=s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s${s}"/></svg>`;
  if(st.v==='seq')$('list').innerHTML='<div class="seq">'+out.reverse().map(c=>`<div class="mini ${col(suit(c))}" role="img" aria-label="${nameOf(c)}">${R[rank(c)]}${ic(suit(c))}</div>`).join('')+'</div>';
@@ -232,16 +232,16 @@ function list(){
 
 function info(anim){
  const n=st.n;
- $('name').textContent=n?nameOf(st.o[n-1]):'พร้อมเปิดใบแรก';
- const act=n?{0:'สั่งใครก็ได้ให้ดื่ม',2:'ดื่มเอง',5:'ดื่มเอง',8:'ดื่มเอง'}[rank(st.o[n-1])]:'';
+ $('name').textContent=n?nameOf(st.o[n-1]):'ພ້ອມເປີດໃບທຳອິດ';
+ const act=n?{0:'ສັ່ງໃຜກໍໄດ້ໃຫ້ດື່ມ',2:'ດື່ມເອງ',5:'ດື່ມເອງ',8:'ດື່ມເອງ'}[rank(st.o[n-1])]:'';
  $('act').textContent=act||'';$('act').hidden=!act;
- $('left').textContent=n===52?'ครบ 52 ใบแล้ว หมดวง!':n?`ใบที่ ${n} เหลืออีก ${52-n} ใบ`:'ไพ่ 52 ใบ สับแล้ว';
- $('draw').textContent=n===52?'สับไพ่ เล่นใหม่':'เปิดไพ่';
+ $('left').textContent=n===52?'ຄົບ 52 ໃບແລ້ວ ໝົດວົງ!':n?`ໃບທີ ${n} ເຫຼືອອີກ ${52-n} ໃບ`:'ສັບໄພ່ແລ້ວ 52 ໃບ';
+ $('draw').textContent=n===52?'ສັບໄພ່ ຫຼິ້ນໃໝ່':'ເປີດໄພ່';
  $('say').classList.remove('new');if(anim){void $('say').offsetWidth;$('say').classList.add('new')}
 }
-function calm(){clearTimeout(askT);$('reset').classList.remove('ask');$('reset').textContent='เริ่มใหม่'}
+function calm(){clearTimeout(askT);$('reset').classList.remove('ask');$('reset').textContent='ເລີ່ມໃໝ່'}
 function all(){
- $('open').innerHTML='<span class="hint">แตะไพ่<br>ในวงได้เลย</span>';
+ $('open').innerHTML='<span class="hint">ແຕະໄພ່<br>ໃນວົງໄດ້ເລີຍ</span>';
  ring.forEach((e,i)=>e.classList.toggle('gone',st.g.includes(i)));
  for(let i=Math.max(0,st.n-3);i<st.n;i++)addOpen(st.o[i],st.g[i],false);
  info();list();
@@ -274,7 +274,7 @@ $('tray').addEventListener('click',e=>{
 $('draw').addEventListener('click',()=>st.n===52?fresh():draw());
 $('reset').addEventListener('click',()=>{
  if(!st.n||st.n===52||$('reset').classList.contains('ask'))return fresh();
- $('reset').classList.add('ask');$('reset').textContent='แตะอีกครั้ง';askT=setTimeout(calm,3000);
+ $('reset').classList.add('ask');$('reset').textContent='ແຕະອີກເທື່ອ';askT=setTimeout(calm,3000);
 });
 for(const [id,v] of [['tSeq','seq'],['tSuit','suit']])$(id).addEventListener('click',()=>{st.v=v;list();save()});
 $('snd').setAttribute('aria-pressed',sound);
