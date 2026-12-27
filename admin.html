@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>แอดมินไพ่วงเหล้า</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&family=Noto+Sans+Lao:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--road:#222224;--white:#f7f5f0;--ink:#19191b;--red:#d6202b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:var(--road);color:var(--white);font:400 17px/1.6 Kanit,"Noto Sans Lao","Noto Sans Thai","Lao Sangam MN","Lao UI",sans-serif}
+h1,h2,p{margin:0}
+button,input,textarea{font:inherit}
+button{border:0;cursor:pointer;min-height:48px;padding:0 18px;border-radius:10px;font-weight:600;background:var(--white);color:var(--ink);touch-action:manipulation}
+button:disabled{opacity:.5}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:grid;gap:4px;font-weight:600}
+input,textarea{width:100%;min-height:50px;padding:10px 14px;border:2px solid #77757a;border-radius:10px;background:var(--white);color:var(--ink);font-weight:400}
+input:user-invalid{border-color:var(--red)}
+.err{color:#ff9a9f;font-weight:600}
+main{max-width:680px;margin:auto;padding:18px 16px 48px;display:grid;gap:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:25px;font-weight:800}h2{font-size:20px;font-weight:800}
+.tabs{display:flex;gap:18px;border-bottom:1px solid #555;overflow-x:auto}
+.tabs button{background:none;color:inherit;padding:0;border-radius:0;border-bottom:4px solid transparent;white-space:nowrap}
+.tabs [aria-selected=true]{border-color:var(--red)}
+.p{background:var(--white);color:var(--ink);border-radius:12px;padding:14px;display:grid;gap:8px;margin-bottom:12px}
+.p b{font-size:20px;line-height:1.35;overflow-wrap:anywhere}.p a{color:var(--ink);font-weight:600}
+.p small{font-size:15px}.act{display:flex;gap:10px;flex-wrap:wrap}
+.act button{flex:1 1 120px;background:#dedbd3}.act .ok{background:var(--red);color:var(--white)}
+#set{display:grid;gap:16px}#set form{display:grid;gap:14px}#qrp{max-width:200px;border-radius:8px}
+hr{width:100%;border:0;border-top:1px solid #555}
+</style>
+</head>
+<body>
+<main>
+<header><h1>แอดมินไพ่วงเหล้า</h1><button id="out" hidden>ออก</button></header>
+<p id="msg" role="status">กำลังโหลด...</p>
+<button id="in" hidden>เข้าสู่ระบบด้วย Google</button>
+<div id="app" hidden>
+<div class="tabs" role="tablist">
+<button role="tab" data-t="pending">รออนุมัติ</button><button role="tab" data-t="approved">อนุมัติแล้ว</button><button role="tab" data-t="blocked">ปิดสิทธิ์</button><button role="tab" data-t="set">ตั้งค่า</button></div>
+<div id="list" style="margin-top:16px"></div>
+<div id="set" style="margin-top:16px" hidden>
+<form id="sf"><h2>ข้อมูลที่ลูกค้าเห็นตอนรออนุมัติ</h2>
+<label for="price">ราคา<input id="price" maxlength="60" placeholder="เช่น 50.000 ກີບ"></label>
+<label for="how">วิธีโอน<textarea id="how" rows="4" maxlength="600"></textarea></label>
+<label for="wa">เบอร์ WhatsApp รับสลิป ใส่รหัสประเทศ<input id="wa" type="tel" maxlength="20" placeholder="85620..."></label>
+<label for="qr">รูป QR รับเงิน<input id="qr" type="file" accept="image/*"></label><img id="qrp" alt="QR ปัจจุบัน" hidden>
+<button class="ok">บันทึก</button></form><hr>
+<h2>ตัวเกม</h2><p id="gs"></p>
+<label for="gf">เลือกไฟล์ game.html เพื่ออัปหรือเปลี่ยนเกม<input id="gf" type="file" accept=".html,text/html"></label>
+</div></div>
+</main>
+<script type="module">
+import {config,SDK} from './firebase-config.js';
+const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t;
+let tab='pending',rows=[],stop=null,qr='';
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+async function run(){
+ const [A,U,F]=await Promise.all(['app','auth','firestore'].map(m=>import(SDK+'firebase-'+m+'.js')));
+ const app=A.initializeApp(config,'admin'),auth=U.getAuth(app),db=F.getFirestore(app);
+ const guard=async(f,ok)=>{try{await f();say(ok)}catch(e){console.error(e);say('ไม่สำเร็จ: '+(e.code||e.message))}};
+ $('in').onclick=()=>guard(()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()),'เข้าสู่ระบบแล้ว');
+ $('out').onclick=()=>U.signOut(auth);
+ function draw(){
+  for(const b of document.querySelectorAll('[data-t]')){b.setAttribute('aria-selected',b.dataset.t===tab);
+   if(b.dataset.t!=='set')b.textContent={pending:'รออนุมัติ',approved:'อนุมัติแล้ว',blocked:'ปิดสิทธิ์'}[b.dataset.t]+' '+rows.filter(r=>r.status===b.dataset.t).length}
+  $('set').hidden=tab!=='set';$('list').hidden=tab==='set';
+  const r=rows.filter(x=>x.status===tab),box=$('list');box.replaceChildren();
+  if(!r.length)box.append(el('p','ยังไม่มีรายการ'));
+  for(const x of r){
+   const p=el('div',null,'p'),a=el('div',null,'act'),t=el('a',x.phone);t.href='tel:'+String(x.phone).replace(/[^\d+]/g,'');
+   p.append(el('b',x.name),t,el('small','รหัส '+x.id.slice(0,6).toUpperCase()+' · '+(x.at?.toDate?x.at.toDate().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'เมื่อสักครู่')));
+   const btn=(txt,c,f)=>{const b=el('button',txt,c);b.onclick=()=>f(b);a.append(b)};
+   const to=(s,ok)=>guard(()=>F.updateDoc(F.doc(db,'requests',x.id),{status:s}),ok);
+   if(x.status!=='approved')btn('อนุมัติ','ok',()=>to('approved','อนุมัติ '+x.name+' แล้ว'));
+   if(x.status!=='blocked')btn(x.status==='pending'?'ไม่อนุมัติ':'ปิดสิทธิ์','',()=>to('blocked','ปิดสิทธิ์ '+x.name+' แล้ว'));
+   if(x.status!=='approved')btn('ลบ','',b=>{if(b.dataset.s)return guard(()=>F.deleteDoc(F.doc(db,'requests',x.id)),'ลบแล้ว');b.dataset.s=1;b.textContent='แตะอีกครั้งเพื่อลบ'});
+   p.append(a);box.append(p);
+  }
+ }
+ for(const b of document.querySelectorAll('[data-t]'))b.onclick=()=>{tab=b.dataset.t;draw()};
+ async function settings(){
+  const s=(await F.getDoc(F.doc(db,'settings','public'))).data()||{};
+  $('price').value=s.price||'';$('how').value=s.how||'';$('wa').value=s.wa||'';qr=s.qr||'';$('qrp').hidden=!qr;if(qr)$('qrp').src=qr;
+  const g=await F.getDoc(F.doc(db,'content','game'));
+  $('gs').textContent=g.exists()?'มีเกมในระบบแล้ว':'ยังไม่ได้อัปตัวเกม ลูกค้าจะยังเล่นไม่ได้';
+ }
+ $('qr').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const im=await createImageBitmap(f),k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;
+   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);qr=c.toDataURL('image/jpeg',.85);$('qrp').src=qr;$('qrp').hidden=false;say('เลือกรูปแล้ว กดบันทึกเพื่อใช้งาน')}
+  catch(x){say('เปิดรูปนี้ไม่ได้')}};
+ $('sf').onsubmit=e=>{e.preventDefault();guard(()=>F.setDoc(F.doc(db,'settings','public'),{price:$('price').value.trim(),how:$('how').value.trim(),wa:$('wa').value.trim(),qr}),'บันทึกแล้ว')};
+ $('gf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const h=await f.text();
+  if(!h.includes('id="tray"'))return say('ไฟล์นี้ไม่ใช่ตัวเกม เลือก game.html');
+  if(h.length>600000)return say('ไฟล์ใหญ่เกินไป');
+  await guard(()=>F.setDoc(F.doc(db,'content','game'),{html:h,at:F.serverTimestamp()}),'อัปเกมแล้ว');settings().catch(console.error)};
+ U.onAuthStateChanged(auth,u=>{
+  stop?.();stop=null;rows=[];$('app').hidden=true;$('in').hidden=!!u;$('out').hidden=!u;
+  if(!u)return say('เข้าสู่ระบบด้วยบัญชีเจ้าของร้าน');
+  say('กำลังโหลด...');
+  let first=true;
+  stop=F.onSnapshot(F.query(F.collection(db,'requests'),F.orderBy('at','desc')),s=>{
+   rows=s.docs.map(d=>({...d.data(),id:d.id}));$('app').hidden=false;if(first){first=false;say(u.email);settings().catch(console.error)}draw();
+  },e=>{console.error(e);$('app').hidden=true;say(e.code==='permission-denied'?'บัญชี '+u.email+' ไม่ใช่แอดมิน':'โหลดไม่ได้: '+e.code)});
+ });
+}
+if(!config)say('ยังไม่ได้เชื่อม Firebase');else run().catch(e=>{console.error(e);say('โหลดไม่ได้ ลองเปิดใหม่')});
+</script>
+</body>
+</html>

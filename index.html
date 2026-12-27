@@ -3,307 +3,132 @@
 <head>
 <meta charset="utf-8">
 <title>ໄພ່ວົງເຫຼົ້າ</title>
-<meta name="claude:search" content="ເກມໄພ່ວົງເຫຼົ້າພາສາລາວ ສະໄຕລ໌ສະຕຣີດ ໄພ່ 52 ໃບຂວ້ຳລ້ອມເປັນວົງ ແຕະເພື່ອເປີດເທື່ອລະໃບແບບສຸ່ມບໍ່ຊ້ຳກັນ ເປີດໄດ້ A ສັ່ງໃຜກໍໄດ້ໃຫ້ດື່ມ ເປີດໄດ້ 3 6 9 ດື່ມເອງ ມີສຽງ. Lao drinking circle card game, street style in black, white and red. Ring of 52 cards, random card drawer with sound effects. Ace picks who drinks; 3, 6 and 9 drink yourself.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#222224">
-<link rel="artifact-thumbnail" href="cover.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ໄພ່ວົງເຫຼົ້າ">
-<meta property="og:description" content="A ສັ່ງໃຜກໍໄດ້ໃຫ້ດື່ມ, 3 6 9 ດື່ມເອງ">
 <meta property="og:url" content="https://gouper962004-wq.github.io/card-game/">
 <meta property="og:image" content="https://gouper962004-wq.github.io/card-game/cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ໄພ່ວົງເຫຼົ້າ">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Kanit:ital,wght@0,400;0,600;0,800;1,800&family=Noto+Sans+Lao:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&family=Noto+Sans+Lao:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:dark;--road:#222224;--pave:#d2cfc8;--white:#f7f5f0;--ink:#19191b;--red:#d6202b}
+:root{color-scheme:dark;--road:#222224;--white:#f7f5f0;--ink:#19191b;--red:#d6202b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--pave);color:var(--white);font:400 16px/1.5 Kanit,"Noto Sans Lao","Lao Sangam MN","Lao UI",sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-h1,h2,p{margin:0}svg{display:block}
-.r{color:var(--red)}.b{color:var(--ink)}
-.wrap{max-width:900px;margin:auto;padding-inline:max(16px,4vw)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:var(--road);color:var(--white);font:400 17px/1.6 Kanit,"Noto Sans Lao","Noto Sans Thai","Lao Sangam MN","Lao UI",sans-serif}
+h1,h2,p{margin:0}
+button,input,textarea{font:inherit}
+button{border:0;cursor:pointer;min-height:48px;padding:0 18px;border-radius:10px;font-weight:600;background:var(--white);color:var(--ink);touch-action:manipulation}
+button:disabled{opacity:.5}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:grid;gap:4px;font-weight:600}
+input,textarea{width:100%;min-height:50px;padding:10px 14px;border:2px solid #77757a;border-radius:10px;background:var(--white);color:var(--ink);font-weight:400}
+input:user-invalid{border-color:var(--red)}
+.err{color:#ff9a9f;font-weight:600}
+main{max-width:460px;margin:auto;padding:28px 20px 48px;display:grid;gap:20px}
+.logo{width:min(46vw,190px);margin:auto;border-radius:22px;display:block}
+h1{font-size:clamp(34px,10vw,46px);font-weight:800;line-height:1.35;text-align:center}
+section{display:grid;gap:16px}
+section>h2{font-size:23px;font-weight:800;line-height:1.4;text-align:center}
+.c{text-align:center}
+.big{background:var(--red);color:var(--white);font-size:20px;font-weight:800;min-height:58px;width:100%}
+.age{display:flex;align-items:center;gap:12px;font-weight:400;min-height:44px}
+.age input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--red)}
+.code{font-size:36px;font-weight:800;letter-spacing:.08em;background:var(--white);color:var(--ink);border-radius:10px;text-align:center;line-height:1.7}
+.pay{background:var(--white);color:var(--ink);border-radius:14px;padding:18px;display:grid;gap:10px;text-align:center}
+.pay b{font-size:26px;line-height:1.4}
+.pay p{white-space:pre-line;overflow-wrap:anywhere}
+.pay img{width:100%;max-width:300px;margin:auto;display:block}
+a.wa{display:grid;place-items:center;min-height:58px;border:2px solid var(--white);border-radius:10px;color:var(--white);font-weight:800;text-decoration:none;font-size:19px}
+#game{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--road)}
+.kerb{height:20px;background:repeating-linear-gradient(90deg,var(--red) 0 60px,var(--white) 60px 120px)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="s0" viewBox="0 0 100 100"><path fill="currentColor" d="M50 5C22 32 6 45 6 62c0 13 10 21 21 21 8 0 15-4 19-11-1 10-5 17-12 23h32c-7-6-11-13-12-23 4 7 11 11 19 11 11 0 21-8 21-21C94 45 78 32 50 5z"/></symbol>
-<symbol id="s1" viewBox="0 0 100 100"><path fill="currentColor" d="M50 93C20 68 5 50 5 32 5 17 16 8 28 8c10 0 18 6 22 15C54 14 62 8 72 8c12 0 23 9 23 24 0 18-15 36-45 61z"/></symbol>
-<symbol id="s2" viewBox="0 0 100 100"><path fill="currentColor" d="M50 3C60 20 72 36 87 50 72 64 60 80 50 97 40 80 28 64 13 50 28 36 40 20 50 3z"/></symbol>
-<symbol id="s3" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="27" r="22"/><circle cx="27" cy="59" r="22"/><circle cx="73" cy="59" r="22"/><path d="M42 40h16v14c0 20 4 33 12 41H30c8-8 12-21 12-41z"/></g></symbol>
-</svg>
-
-<style>
-.road{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"),var(--road)}
-.top{display:flex;align-items:center;gap:8px;padding-block:14px 10px}
-h1{font-size:clamp(23px,6.4vw,34px);font-weight:800;font-style:italic;line-height:1.3;margin-right:auto}
-.top button{background:none;min-height:44px;padding:0 12px;border-radius:8px;font-weight:600;white-space:nowrap}
-.top .ask{background:var(--red)}
-#snd{width:44px;padding:0;display:grid;place-items:center}#snd svg{width:25px;height:25px}
-#snd[aria-pressed=false] .on,#snd[aria-pressed=true] .off{display:none}
-.table{container-type:inline-size;position:relative;width:min(100vw - 20px,580px,60svh);min-width:290px;aspect-ratio:1;margin:auto}
-.tray{position:absolute;inset:0;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.chalk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:rgba(247,245,240,.75)}
-.tray.hot::after{content:"";position:absolute;inset:14cqw;border-radius:50%;border:1.6cqw solid var(--red);animation:ringout .8s ease-out .4s both}
-@keyframes ringout{0%{opacity:0;transform:scale(.5)}20%{opacity:1}to{opacity:0;transform:scale(1.35)}}
-.c{position:absolute;left:45.5cqw;top:43.7cqw;width:9cqw;height:12.6cqw;border-radius:1cqw;border:.6cqw solid var(--white);background:var(--red);transform:rotate(var(--a)) translateY(-39cqw)}
-.c.gone{visibility:hidden}
-.deal .c{animation:deal .34s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i)*11ms)}
-@keyframes deal{from{transform:rotate(calc(var(--a) - 80deg)) translateY(0);opacity:0}}
-#open{position:absolute;left:32cqw;top:24.8cqw;width:36cqw;height:50.4cqw;perspective:1400px;pointer-events:none}
-.hint{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:600;font-size:17px}
-.back,.face{position:absolute;inset:0;border-radius:2.2cqw;overflow:hidden;background:var(--white);box-shadow:0 .6cqw 2.4cqw rgba(0,0,0,.5);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face svg{width:100%;height:100%}
-.back{transform:rotateY(180deg);background:var(--red);border:2cqw solid var(--white)}
-.fly{position:absolute;inset:0;transform-style:preserve-3d;transform:rotate(var(--t));animation:fly .55s cubic-bezier(.3,.65,.25,1)}
-@keyframes fly{from{transform:translate(var(--x),var(--y)) rotate(var(--a)) scale(.25) rotateY(-180deg)}55%{transform:translate(calc(var(--x)*.25),calc(var(--y)*.25)) rotate(0deg) scale(.95) rotateY(-90deg)}to{transform:rotate(var(--t))}}
-.say{text-align:center;padding-top:8px;min-height:74px}
-.say.new{animation:show .25s ease-out .38s both}
-@keyframes show{from{opacity:0;transform:translateY(8px)}}
-#name{font-size:clamp(28px,7.6vw,42px);font-weight:800;line-height:1.25}
-#left{opacity:.8}
-.say{position:relative}
-#act{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-6px) rotate(-3deg);background:var(--red);color:var(--white);border:3px solid var(--white);padding:2px 18px;border-radius:6px;font-size:clamp(24px,6.6vw,36px);font-weight:800;font-style:italic;white-space:nowrap;z-index:2;pointer-events:none}
-.go{display:flex;justify-content:center;gap:10px;padding:10px 0 26px}
-.go button{min-height:62px;border-radius:10px;font-size:21px;font-weight:800}
-#draw{background:var(--white);color:var(--ink);flex:0 1 330px}
-#toast{border:2px solid var(--white);background:none;flex:none;padding:0 18px;display:flex;align-items:center;gap:8px;font-size:18px}
-#toast svg{width:24px;height:24px}
-.go button:active{transform:scale(.97)}
-#toast.hit svg{animation:hit .4s}
-@keyframes hit{30%{transform:translate(5px,-3px) rotate(20deg)}60%{transform:rotate(-10deg)}}
-.kerb{height:24px;background:repeating-linear-gradient(90deg,var(--red) 0 72px,var(--white) 72px 144px);border-bottom:5px solid rgba(25,25,27,.28)}
-</style>
-<div class="road"><div class="wrap">
-<header class="top"><h1>ໄພ່ວົງເຫຼົ້າ</h1>
-<button id="snd" type="button" aria-label="ສຽງ" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
-<button id="reset" type="button">ເລີ່ມໃໝ່</button></header></div>
-<div class="table" id="table">
-<svg class="chalk" viewBox="0 0 400 400" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="5" d="M206 9C318 10 392 96 391 200S306 391 200 391 9 304 9 200 92 6 214 12"/></g></svg>
-<div class="tray" id="tray"></div><div id="open"></div></div>
-<div class="wrap">
-<div class="say" id="say" aria-live="polite"><p id="act" hidden></p><p id="name"></p><p id="left"></p></div>
-<div class="go"><button id="draw" type="button">ເປີດໄພ່</button><button id="toast" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l-1.2 17H6.2z"/><path fill="currentColor" d="M5.4 10h10.2l-.8 11H6.2z"/></svg>ຕຳຈອກ!</button></div>
-</div><div class="kerb"></div></div>
-
-<style>
-.done{color:var(--ink);padding-block:22px 40px;min-height:36vh}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-bottom:14px}
-h2{font-size:20px;font-weight:800}
-.tabs{display:flex;gap:18px}
-.tabs button{background:none;min-height:44px;padding:0;border-bottom:3px solid transparent}
-.tabs [aria-pressed=true]{border-color:var(--red);font-weight:600}
-.seq{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}
-.mini{background:var(--white);border-radius:5px;aspect-ratio:5/7;display:flex;flex-direction:column;align-items:center;justify-content:center;font:23px/1.15 Anton,Impact,sans-serif}
-.mini svg{width:38%;aspect-ratio:1;margin-top:3px}
-.seq .mini:first-child{outline:3px solid var(--ink)}
-.row{margin-bottom:14px}
-.row p{display:flex;align-items:center;gap:7px;margin-bottom:5px;font-weight:600}
-.row p svg{width:19px;height:19px}
-.row div{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px}
-.row span{color:#66635d;border-radius:4px;display:grid;place-items:center;height:clamp(36px,9vw,62px);font:clamp(15px,3vw,23px)/1 Anton,Impact,sans-serif}
-.row .on{background:var(--white);color:inherit}
-.care{margin-top:26px;text-align:center;font-size:15px}
-</style>
-<section class="done"><div class="wrap">
-<div class="bar"><h2 id="count"></h2><div class="tabs"><button type="button" id="tSeq">ຫຼ້າສຸດກ່ອນ</button><button type="button" id="tSuit">ແຍກຕາມດອກ</button></div></div>
-<div id="list"></div>
-<p class="care">ດື່ມບໍ່ຂັບ</p>
-</div></section>
-
-<style>
-#gag{position:fixed;inset:0;z-index:9;display:none;width:100%;padding:20px;background:var(--red);color:var(--white);text-align:center;overflow:hidden}
-#gag.go1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;animation:slam .22s ease-out}
-@keyframes slam{from{transform:scale(1.5);opacity:0}}
-#gag svg{width:min(62vw,40vh);height:auto;overflow:visible}
-#gag b{font-size:clamp(42px,13vw,96px);font-weight:800;font-style:italic;line-height:1.2}
-#gag span{font-size:clamp(19px,5vw,28px);font-weight:600}
-#gag b,#gag span{animation:shake .09s linear 14}
-@keyframes shake{0%{transform:translate(-4px,3px) rotate(-1.2deg)}50%{transform:translate(4px,-3px) rotate(1.2deg)}to{transform:none}}
-#gag svg{animation:jab .42s ease-in-out infinite}
-@keyframes jab{50%{transform:translateX(26px)}}
-</style>
-<button id="gag" type="button" aria-label="ປິດ"></button>
-
-<script>
-{
+<div class="kerb"></div>
+<main id="main">
+<img class="logo" src="icon-512.png" alt="">
+<h1>ໄພ່ວົງເຫຼົ້າ</h1>
+<section id="load"><p class="c">ກຳລັງໂຫຼດ...</p></section>
+<section id="soon" hidden><h2>ໄວໆນີ້</h2><p class="c">ເກມກຳລັງກຽມເປີດຂາຍ</p></section>
+<section id="form" hidden>
+<h2>ຂໍສິດຫຼິ້ນເກມ</h2>
+<form id="f" style="display:grid;gap:16px">
+<label for="name">ຊື່<input id="name" required maxlength="60" autocomplete="name"></label>
+<label for="phone">ເບີໂທ / WhatsApp<input id="phone" required type="tel" inputmode="tel" minlength="6" maxlength="20" pattern="[0-9+ \-]{6,20}" autocomplete="tel"></label>
+<label class="age" for="age"><input id="age" type="checkbox" required>ຂ້ອຍອາຍຸ 18 ປີຂຶ້ນໄປ</label>
+<button class="big" id="send">ສົ່ງຄຳຂໍ</button>
+<p class="err c" id="ferr" role="alert"></p>
+<p class="c" style="font-size:15px">ຊື່ ແລະເບີໂທໃຊ້ເພື່ອກວດການຊຳລະເງິນ ແລະອະນຸມັດເທົ່ານັ້ນ</p>
+</form>
+</section>
+<section id="wait" hidden>
+<h2>ລໍຖ້າການອະນຸມັດ</h2>
+<p class="c">ລະຫັດຂອງເຈົ້າ</p><div class="code" id="code"></div>
+<div class="pay" id="pay" hidden><b id="price"></b><img id="qr" alt="QR ໂອນເງິນ" hidden><p id="how"></p></div>
+<a class="wa" id="wa" hidden target="_blank" rel="noopener">ສົ່ງໃບໂອນທາງ WhatsApp</a>
+<p class="c">ພໍອະນຸມັດແລ້ວ ເກມຈະເປີດເອງ. ໃຊ້ເຄື່ອງ ແລະບຣາວເຊີເດີມນີ້ ຢ່າລຶບຂໍ້ມູນບຣາວເຊີ</p>
+</section>
+<section id="no" hidden><h2>ສິດຫຼິ້ນຖືກປິດ</h2><p class="c">ຕິດຕໍ່ຜູ້ຂາຍ ແລະແຈ້ງລະຫັດ <b id="code2"></b></p></section>
+<section id="bad" hidden><h2>ເຊື່ອມຕໍ່ບໍ່ໄດ້</h2><p class="c">ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່</p><button id="again">ລອງໃໝ່</button></section>
+</main>
+<script type="module">
+import {config,SDK} from './firebase-config.js';
 const $=i=>document.getElementById(i);
-const R=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-const RN=R;
-const SN=['ໂພດຳ','ໂພແດງ','ເຂົ້າຫຼາມຕັດ','ດອກຈິກ'];
-const suit=c=>Math.floor(c/13), rank=c=>c%13, col=s=>s===1||s===2?'r':'b';
-const nameOf=c=>RN[rank(c)]+' '+SN[suit(c)];
-/* หน้าไพ่เรียบ: ตัวเลขใหญ่กลางใบ ดอกสองมุม */
-function face(c){
- const s=suit(c),u=`<use href="#s${s}" x="18" y="18" width="56" height="56"/>`;
- return `<svg class="${col(s)}" viewBox="0 0 250 350" role="img" aria-label="${nameOf(c)}">${u}<g transform="rotate(180 125 175)">${u}</g><text x="125" y="246" text-anchor="middle" font-family="Anton,Impact,'Arial Narrow',sans-serif" font-size="168" fill="currentColor">${R[rank(c)]}</text></svg>`;
+const show=id=>{for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==id};
+const closeGame=()=>{$('game')?.remove();$('main').hidden=false};
+$('again').onclick=()=>location.reload();
+async function run(){
+ const [A,U,F]=await Promise.all(['app','auth','firestore'].map(m=>import(SDK+'firebase-'+m+'.js')));
+ const app=A.initializeApp(config),auth=U.getAuth(app),db=F.getFirestore(app);
+ await auth.authStateReady();
+ if(!auth.currentUser)await U.signInAnonymously(auth);
+ const uid=auth.currentUser.uid,me=F.doc(db,'requests',uid),code=uid.slice(0,6).toUpperCase();
+ $('code').textContent=$('code2').textContent=code;
+ let opening=false;
+ async function openGame(){
+  if($('game')||opening)return;
+  opening=true;show('load');
+  try{
+   const g=await F.getDoc(F.doc(db,'content','game'));
+   if(!g.exists())throw Error('no game');
+   if(!opening)return;
+   const f=document.createElement('iframe');f.id='game';f.title='ໄພ່ວົງເຫຼົ້າ';f.srcdoc=g.data().html;
+   document.body.append(f);$('main').hidden=true;
+  }catch(e){console.error(e);show('bad')}
+  opening=false;
+ }
+ async function pay(){
+  try{
+   const s=(await F.getDoc(F.doc(db,'settings','public'))).data();if(!s)return;
+   $('price').textContent=s.price||'';$('how').textContent=s.how||'';
+   if(/^data:image\/(png|jpeg);/.test(s.qr||'')){$('qr').src=s.qr;$('qr').hidden=false}
+   $('pay').hidden=!(s.price||s.how||s.qr);
+   const n=String(s.wa||'').replace(/\D/g,'');
+   if(n){$('wa').href='https://wa.me/'+n+'?text='+encodeURIComponent('ໄພ່ວົງເຫຼົ້າ ລະຫັດ '+code);$('wa').hidden=false}
+  }catch(e){console.error(e)}
+ }
+ // ຕິດຕາມສະຖານະແບບສົດ: ອະນຸມັດແລ້ວເປີດ ຍົກເລີກແລ້ວປິດທັນທີ
+ F.onSnapshot(me,d=>{
+  const s=d.exists()?d.data().status:'none';
+  if(s==='approved')return openGame();
+  opening=false;closeGame();
+  if(s==='none')show('form');else if(s==='pending'){show('wait');pay()}else show('no');
+ },e=>{console.error(e);closeGame();show('bad')});
+ $('f').onsubmit=async e=>{
+  e.preventDefault();$('send').disabled=true;$('ferr').textContent='';
+  try{await F.setDoc(me,{name:$('name').value.trim(),phone:$('phone').value.trim(),status:'pending',at:F.serverTimestamp()})}
+  catch(x){console.error(x);$('ferr').textContent='ສົ່ງບໍ່ໄດ້ ລອງໃໝ່ອີກເທື່ອ'}
+  $('send').disabled=false;
+ };
 }
-/* สับไพ่แบบ Fisher-Yates ทุกใบมีโอกาสเท่ากันและไม่ซ้ำ */
-function rnd(n){const lim=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n}
-function shuffle(){const a=[...Array(52).keys()];for(let i=51;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-
-
-/* ---------- เสียงทั้งหมดสังเคราะห์ในเครื่อง ไม่ต้องมีไฟล์เสียง ---------- */
-let ac=null,out=null,noise=null,sound=true;
-try{sound=localStorage.getItem('cards52sound')!=='off'}catch(e){}
-function wire(ctx){
- ac=ctx;out=ac.createGain();out.gain.value=.8;
- const k=ac.createDynamicsCompressor();k.threshold.value=-12;k.ratio.value=8;out.connect(k);k.connect(ac.destination);
- noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-}
-/* tone: ความถี่, เริ่ม, ยาว, ดัง, ทรงคลื่น, ความถี่ปลาย */
-function tone(f,t,d,v,type='sine',f2=f){
- const T=ac.currentTime+.01+t,o=ac.createOscillator(),g=ac.createGain(),l=ac.createBiquadFilter();
- o.type=type;o.frequency.setValueAtTime(f,T);o.frequency.exponentialRampToValueAtTime(f2,T+d);
- l.type='lowpass';l.frequency.value=type==='sine'?18000:2600;
- g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.008);g.gain.exponentialRampToValueAtTime(.0001,T+d);
- o.connect(l);l.connect(g);g.connect(out);o.start(T);o.stop(T+d+.02);
-}
-/* hiss: เสียงลม เสียงกระดาษ เสียงฟอง */
-function hiss(t,d,v,type,f,f2=f,q=.8,at=.01){
- const T=ac.currentTime+.01+t,s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();
- s.buffer=noise;s.loop=true;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f,T);b.frequency.exponentialRampToValueAtTime(f2,T+d);
- g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+at);g.gain.exponentialRampToValueAtTime(.0001,T+d);
- s.connect(b);b.connect(g);g.connect(out);s.start(T,Math.random());s.stop(T+d+.02);
-}
-
-/* t = เริ่มช้ากี่วินาที */
-const SFX={
- flip(){hiss(0,.32,.5,'bandpass',700,4200,.9,.12);hiss(.37,.06,1,'lowpass',3200,600);tone(170,.37,.09,.6,'sine',70)},
- /* 3 = เด้งดึ๋ง */
- three(t=.45){[[150,560],[190,680],[240,860]].forEach(([a,b],i)=>{tone(a,t+i*.2,.17,.6,'triangle',b);tone(b,t+.1+i*.2,.1,.3,'triangle',a)})},
- /* 6 = นกหวีดลื่นขึ้นลง */
- six(t=.45){tone(420,t,.38,.4,'sine',1900);tone(1900,t+.4,.5,.4,'sine',300);tone(120,t+.92,.2,.7,'sine',50)},
- /* 9 = ปะ ดุม ฉ่า */
- nine(t=.45){tone(210,t,.13,.8,'sine',110);hiss(t,.07,.5,'bandpass',1500,900,1);tone(130,t+.17,.2,.9,'sine',60);hiss(t+.42,.85,.6,'highpass',5200,7600,.7);tone(170,t+.42,.12,.6,'sine',80)},
- clink(t=0){for(const [k,p] of [[0,1],[.07,1.13]])[[2150,.55,.3],[3420,.42,.2],[5230,.3,.14],[7410,.2,.09]].forEach(([f,d,v])=>tone(f*p,t+k,d,v))},
- can(t=0){tone(1900,t,.03,.4,'triangle',900);hiss(t+.02,.5,.55,'highpass',3200,7000,.7)},
- shuffle(){for(let i=0;i<26;i++)hiss(i*.022+Math.random()*.008,.03,.35+.3*Math.sin(i/26*3.1),'bandpass',1800+Math.random()*1600,1200,1);hiss(.64,.08,.9,'lowpass',2400,400);tone(140,.64,.1,.6,'sine',60)},
- cheer(t=.5){[[523,0],[659,.13],[784,.26],[1047,.4]].forEach(([f,k])=>tone(f,t+k,k===.4?.9:.16,.24,'sawtooth'));[.4,.65,.85,1.2].forEach(k=>SFX.clink(t+k));hiss(t+.3,2.4,.4,'bandpass',800,1200,.8,.5);hiss(t+.35,2.2,.25,'bandpass',2100,1700,1.4,.4)},
- /* A = แตรลม */
- horn(t=0){[[0,.13],[.17,.13],[.34,.13],[.51,.95]].forEach(([k,d])=>[466,470,588,699].forEach(f=>tone(f*1.02,t+k,d+.06,.42,'sawtooth',f)))},
-};
-function play(...names){
- if(!sound)return;
- try{
-  if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}wire(new (window.AudioContext||window.webkitAudioContext)())}
-  if(ac.state!=='running')ac.resume();
-  for(const n of names)Array.isArray(n)?SFX[n[0]](n[1]):SFX[n]();
- }catch(e){}
-}
-const buzz=p=>{try{sound&&navigator.vibrate?.(p)}catch(e){}};
-window.__sfx={wire,SFX};
-
-
-
-/* ---------- เอซ: สั่งใครก็ได้ให้ดื่ม ---------- */
-const HAND='<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#19191b" d="M0 62h34v92H0z"/><g fill="#f7f5f0" stroke="#19191b" stroke-width="7" stroke-linejoin="round"><path d="M34 70q22-6 44-6h104q15 0 15 15t-15 15h-62v44q0 12-12 12H66q-18 0-32-8z"/><rect x="82" y="94" width="50" height="21" rx="10.5"/><rect x="82" y="114" width="46" height="21" rx="10.5"/><rect x="80" y="134" width="40" height="20" rx="10"/><path d="M52 72q14-26 44-30 14 0 12 13-2 8-14 12-10 5-12 20"/></g></svg>';
-let gagT=0,gagS=0;
-function hideGag(){clearTimeout(gagT);clearTimeout(gagS);$('gag').className='';$('gag').innerHTML=''}
-function ace(){
- gagS=setTimeout(()=>{$('gag').innerHTML=HAND+'<b>ສັ່ງດື່ມ!</b><span>ຊີ້ໃຜກໍໄດ້ໃນວົງໃຫ້ດື່ມ</span>';$('gag').className='go1';buzz([80,50,80,50,250]);gagT=setTimeout(hideGag,3500)},850);
-}
-$('gag').addEventListener('click',hideGag);
-
-/* ---------- เกม ---------- */
-const KEY='cards52';
-let st={o:shuffle(),n:0,v:'seq',g:[]},askT=0;
-const ints=(a,n)=>Array.isArray(a)&&a.length===n&&new Set(a).size===n&&a.every(c=>Number.isInteger(c)&&c>=0&&c<52);
-const valid=d=>d&&ints(d.o,52)&&Number.isInteger(d.n)&&d.n>=0&&d.n<=52;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-
-for(let i=0;i<52;i++){const e=document.createElement('div');e.className='c';e.style.setProperty('--a',i*360/52+'deg');e.style.setProperty('--i',i);$('tray').append(e)}
-const ring=[...document.querySelectorAll('.c')];
-
-function addOpen(c,slot,anim){
- const e=document.createElement('div'),a=slot*2*Math.PI/52;e.className='fly';
- e.style.setProperty('--t',((c*37%9)-4)*.7+'deg');
- e.style.setProperty('--x',Math.sin(a)*39+'cqw');e.style.setProperty('--y',-Math.cos(a)*39+'cqw');
- e.style.setProperty('--a',(slot>26?slot-52:slot)*360/52+'deg');
- if(!anim)e.style.animation='none';
- e.innerHTML=`<div class="back"></div><div class="face">${face(c)}</div>`;
- $('open').querySelector('.hint')?.remove();$('open').append(e);
- const f=$('open').querySelectorAll('.fly');if(f.length>4)f[0].remove();
-}
-function list(){
- const out=st.o.slice(0,st.n);
- $('count').textContent=st.n?`ອອກແລ້ວ ${st.n} ໃບ`:'ຍັງບໍ່ມີໄພ່ອອກ';
- $('tSeq').setAttribute('aria-pressed',st.v==='seq');$('tSuit').setAttribute('aria-pressed',st.v==='suit');
- const ic=s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s${s}"/></svg>`;
- if(st.v==='seq')$('list').innerHTML='<div class="seq">'+out.reverse().map(c=>`<div class="mini ${col(suit(c))}" role="img" aria-label="${nameOf(c)}">${R[rank(c)]}${ic(suit(c))}</div>`).join('')+'</div>';
- else{const on=new Set(out);$('list').innerHTML=SN.map((n,s)=>`<div class="row"><p>${ic(s).replace('<svg','<svg class="'+col(s)+'"')}${n}</p><div class="${col(s)}">${R.map((r,i)=>`<span class="${on.has(s*13+i)?'on':''}">${r}</span>`).join('')}</div></div>`).join('')}
-}
-
-function info(anim){
- const n=st.n;
- $('name').textContent=n?nameOf(st.o[n-1]):'ພ້ອມເປີດໃບທຳອິດ';
- const act=n?{0:'ສັ່ງໃຜກໍໄດ້ໃຫ້ດື່ມ',2:'ດື່ມເອງ',5:'ດື່ມເອງ',8:'ດື່ມເອງ'}[rank(st.o[n-1])]:'';
- $('act').textContent=act||'';$('act').hidden=!act;
- $('left').textContent=n===52?'ຄົບ 52 ໃບແລ້ວ ໝົດວົງ!':n?`ໃບທີ ${n} ເຫຼືອອີກ ${52-n} ໃບ`:'ສັບໄພ່ແລ້ວ 52 ໃບ';
- $('draw').textContent=n===52?'ສັບໄພ່ ຫຼິ້ນໃໝ່':'ເປີດໄພ່';
- $('say').classList.remove('new');if(anim){void $('say').offsetWidth;$('say').classList.add('new')}
-}
-function calm(){clearTimeout(askT);$('reset').classList.remove('ask');$('reset').textContent='ເລີ່ມໃໝ່'}
-function all(){
- $('open').innerHTML='<span class="hint">ແຕະໄພ່<br>ໃນວົງໄດ້ເລີຍ</span>';
- ring.forEach((e,i)=>e.classList.toggle('gone',st.g.includes(i)));
- for(let i=Math.max(0,st.n-3);i<st.n;i++)addOpen(st.o[i],st.g[i],false);
- info();list();
-}
-function draw(slot){
- calm();hideGag();
- if(st.n>=52)return;
- const free=ring.map((_,i)=>i).filter(i=>!st.g.includes(i));
- if(slot==null)slot=free[rnd(free.length)];
- else slot=free.reduce((b,i)=>{const d=x=>Math.min(Math.abs(x-slot),52-Math.abs(x-slot));return d(i)<d(b)?i:b});
- const c=st.o[st.n],r=rank(c);
- st.g.push(slot);st.n++;$('tray').classList.remove('deal','hot');ring[slot].classList.add('gone');
- addOpen(c,slot,true);info(true);list();save();
- const sp={2:'three',5:'six',8:'nine'}[r];
- if(sp){void $('tray').offsetWidth;$('tray').classList.add('hot')}
- buzz(20);
- if(r===0){ace();play('flip',['horn',.85])}else if(sp)play('flip',sp);else play('flip');
- if(st.n===52)play(['cheer',r===0?3.6:sp?1.6:.5]);
-}
-function fresh(){
- calm();hideGag();st={o:shuffle(),n:0,v:st.v,g:[]};$('tray').classList.remove('deal','hot');all();void $('tray').offsetWidth;$('tray').classList.add('deal');save();
- play('shuffle',['can',.85]);
-}
-$('tray').addEventListener('click',e=>{
- if(st.n===52)return;
- const b=$('tray').getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;
- if(Math.hypot(x,y)<b.width*.3)return draw();
- draw(Math.round(((Math.atan2(x,-y)/(2*Math.PI)+1)%1)*52)%52);
-});
-$('draw').addEventListener('click',()=>st.n===52?fresh():draw());
-$('reset').addEventListener('click',()=>{
- if(!st.n||st.n===52||$('reset').classList.contains('ask'))return fresh();
- $('reset').classList.add('ask');$('reset').textContent='ແຕະອີກເທື່ອ';askT=setTimeout(calm,3000);
-});
-for(const [id,v] of [['tSeq','seq'],['tSuit','suit']])$(id).addEventListener('click',()=>{st.v=v;list();save()});
-$('snd').setAttribute('aria-pressed',sound);
-$('snd').addEventListener('click',()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);try{localStorage.setItem('cards52sound',sound?'on':'off')}catch(e){}if(sound)play('clink');else ac?.suspend()});
-
-$('toast').addEventListener('click',()=>{const t=$('toast');t.classList.remove('hit');void t.offsetWidth;t.classList.add('hit');play('clink');buzz(25)});
-
-const hot=window.claude?.hot;
-function start(d){
- if(!valid(d)){try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}}
- if(valid(d))st={o:d.o,n:d.n,v:d.v==='suit'?'suit':'seq',g:ints(d.g,d.n)?d.g:[...Array(d.n).keys()]};
- all();
-}
-hot?.snapshot?.(()=>st);
-if(hot?.ready)hot.ready(start);else start(hot?.data??{});
-}
+if(!config)show('soon');else run().catch(e=>{console.error(e);show('bad')});
 </script>
 </body>
 </html>
-
