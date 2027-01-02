@@ -76,6 +76,7 @@ a.wa{display:grid;place-items:center;min-height:58px;border:2px solid var(--whit
 <p class="c">ພໍອະນຸມັດແລ້ວ ເກມຈະເປີດເອງ. ໃຊ້ເຄື່ອງ ແລະບຣາວເຊີເດີມນີ້ ຢ່າລຶບຂໍ້ມູນບຣາວເຊີ</p>
 </section>
 <section id="no" hidden><h2>ສິດຫຼິ້ນຖືກປິດ</h2><p class="c">ຕິດຕໍ່ຜູ້ຂາຍ ແລະແຈ້ງລະຫັດ <b id="code2"></b></p></section>
+<section id="prep" hidden><h2>ອະນຸມັດແລ້ວ</h2><p class="c">ຜູ້ຂາຍກຳລັງກຽມເກມ ລໍຖ້າບຶດໜຶ່ງ ແລ້ວກົດລອງໃໝ່</p><button id="again2">ລອງໃໝ່</button></section>
 <section id="bad" hidden><h2>ເຊື່ອມຕໍ່ບໍ່ໄດ້</h2><p class="c">ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່</p><button id="again">ລອງໃໝ່</button></section>
 </main>
 <script type="module">
@@ -83,7 +84,7 @@ import {config,SDK} from './firebase-config.js';
 const $=i=>document.getElementById(i);
 const show=id=>{for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==id};
 const closeGame=()=>{$('game')?.remove();$('main').hidden=false};
-$('again').onclick=()=>location.reload();
+$('again').onclick=$('again2').onclick=()=>location.reload();
 async function run(){
  const [A,U,F]=await Promise.all(['app','auth','firestore'].map(m=>import(SDK+'firebase-'+m+'.js')));
  const app=A.initializeApp(config),auth=U.getAuth(app),db=F.getFirestore(app);
@@ -97,7 +98,7 @@ async function run(){
   opening=true;show('load');
   try{
    const g=await F.getDoc(F.doc(db,'content','game'));
-   if(!g.exists())throw Error('no game');
+   if(!g.exists()){opening=false;return show('prep')}
    if(!opening)return;
    const f=document.createElement('iframe');f.id='game';f.title='ໄພ່ວົງເຫຼົ້າ';f.srcdoc=g.data().html;
    document.body.append(f);$('main').hidden=true;
