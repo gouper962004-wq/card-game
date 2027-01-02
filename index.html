@@ -46,6 +46,7 @@ section>h2{font-size:23px;font-weight:800;line-height:1.4;text-align:center}
 .pay p{white-space:pre-line;overflow-wrap:anywhere}
 .pay img{width:100%;max-width:300px;margin:auto;display:block}
 a.wa{display:grid;place-items:center;min-height:58px;border:2px solid var(--white);border-radius:10px;color:var(--white);font-weight:800;text-decoration:none;font-size:19px}
+.ios{background:var(--white);color:var(--ink);border-radius:14px;padding:16px 18px}.ios b{font-size:19px;line-height:1.5}.ios ol{margin:8px 0;padding-left:24px}
 #game{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--road)}
 .kerb{height:20px;background:repeating-linear-gradient(90deg,var(--red) 0 60px,var(--white) 60px 120px)}
 </style>
@@ -59,6 +60,9 @@ a.wa{display:grid;place-items:center;min-height:58px;border:2px solid var(--whit
 <section id="soon" hidden><h2>ໄວໆນີ້</h2><p class="c">ເກມກຳລັງກຽມເປີດຂາຍ</p></section>
 <section id="form" hidden>
 <h2>ຂໍສິດຫຼິ້ນເກມ</h2>
+<div class="ios" id="ios" hidden><b>iPhone: ຕິດຕັ້ງກ່ອນ ແລ້ວຄ່ອຍສົ່ງຄຳຂໍ</b>
+<ol><li>ເປີດໜ້ານີ້ໃນ Safari</li><li>ກົດ ແຊຣ໌ (Share)</li><li>ເລື່ອນລົງ ກົດ Add to Home Screen</li><li>ເປີດເກມຈາກໄອຄອນໃໝ່ ແລ້ວສົ່ງຄຳຂໍໃນນັ້ນ</li></ol>
+<p>ສິດຫຼິ້ນທີ່ຂໍໃນ Safari ບໍ່ຕິດໄປກັບໄອຄອນ</p></div>
 <form id="f" style="display:grid;gap:16px">
 <label for="name">ຊື່<input id="name" required maxlength="60" autocomplete="name"></label>
 <label for="phone">ເບີໂທ / WhatsApp<input id="phone" required type="tel" inputmode="tel" minlength="6" maxlength="20" pattern="[0-9+ \-]{6,20}" autocomplete="tel"></label>
@@ -85,6 +89,9 @@ const $=i=>document.getElementById(i);
 const show=id=>{for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==id};
 const closeGame=()=>{$('game')?.remove();$('main').hidden=false};
 $('again').onclick=$('again2').onclick=()=>location.reload();
+// iPhone: ໄອຄອນໜ້າຈໍໃຊ້ບ່ອນເກັບຂໍ້ມູນແຍກຈາກ Safari ຕ້ອງຂໍສິດຈາກໄອຄອນ
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('ios').hidden=!(ios&&!navigator.standalone);
 async function run(){
  const [A,U,F]=await Promise.all(['app','auth','firestore'].map(m=>import(SDK+'firebase-'+m+'.js')));
  const app=A.initializeApp(config),auth=U.getAuth(app),db=F.getFirestore(app);
